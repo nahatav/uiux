@@ -75,12 +75,7 @@ class GridBackground {
         varying vec2 vUv;
         uniform vec3 uBackgroundColor;
         void main() {
-          float gridSize = 40.0;
-          vec2 grid = fract(vUv * gridSize);
-          float line = step(grid.x, 0.03) + step(grid.y, 0.03);
-          float alpha = mix(0.12, 0.5, line);
-          vec3 gridColor = mix(uBackgroundColor, vec3(1.0), line * 0.5);
-          gl_FragColor = vec4(gridColor, alpha);
+          gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
         }
       `,
       transparent: true

@@ -28,8 +28,8 @@ window.addEventListener('scroll', () => {
 // ===== THEME TOGGLE =====
 const root = document.documentElement;
 const toggle = $('.theme-toggle');
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) root.setAttribute('data-theme', savedTheme);
+const savedTheme = localStorage.getItem('theme') || 'light';
+root.setAttribute('data-theme', savedTheme);
 
 function updatePlugState() {
   const theme = root.getAttribute('data-theme');
@@ -44,6 +44,7 @@ toggle?.addEventListener('click', () => {
   root.setAttribute('data-theme', next);
   localStorage.setItem('theme', next);
   updatePlugState();
+  console.log('Theme changed to:', next);
 });
 
 updatePlugState();
@@ -283,9 +284,14 @@ if (!prefersReduced.matches) {
     
     const geometry = new THREE.PlaneBufferGeometry(2, 2);
     
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const isDarkValue = currentTheme === 'dark' ? 1.0 : 0.0;
+    console.log('Shader init - Theme:', currentTheme, 'isDark value:', isDarkValue);
+    
     uniforms = {
       u_time: { type: "f", value: 1.0 },
       u_resolution: { type: "v2", value: new THREE.Vector2() },
+      u_isDark: { type: "f", value: isDarkValue }
     };
     
     const vertexShader = document.getElementById("vertex").textContent;
@@ -318,6 +324,9 @@ if (!prefersReduced.matches) {
   
   function render() {
     uniforms.u_time.value = clock.getElapsedTime();
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const isDarkValue = currentTheme === 'dark' ? 1.0 : 0.0;
+    uniforms.u_isDark.value = isDarkValue;
     renderer.render(scene, camera);
   }
   

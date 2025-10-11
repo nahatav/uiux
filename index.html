@@ -354,7 +354,6 @@
 </head>
 <body>
   
-  <!-- Metaball Background Container removed -->
   <!-- Floating Math Equations Background -->
   <div id="floating-math-bg"></div>
   
@@ -1015,6 +1014,7 @@
     precision highp float;
     uniform vec2 u_resolution;
     uniform float u_time;
+    uniform float u_isDark;
     varying vec2 vUv;
     
     const float PI = 3.1415926535897932384626433832795;
@@ -1029,8 +1029,8 @@
     void main() {
       vec2 uv = (gl_FragCoord.xy - u_resolution * .5) / u_resolution.yy + 0.5;
       
-      float t = (u_time *.2) + length(fract((uv-.5) *20.));
-      float t2 = (u_time *.1) + length(fract((uv-.5) *20.));
+      float t = (u_time *.2) + length((uv-.5));
+      float t2 = (u_time *.1) + length((uv-.5));
       
       vec2 uv2 = uv;
       vec2 uv3 = uv;
@@ -1050,9 +1050,33 @@
       
       color = vec3(smoothstep(color.r, sin(t2), sin(t)));
       
-      // Clamp colors to light range (0.7-1.0) to ensure they stay light
-      color = clamp(color * 0.2 + 0.8, 0.8, 0.95);
-      gl_FragColor = vec4(vec3(color.r, color.g, color.b), 1.0);
+      if (u_isDark < 0.5) {
+        // Light mode: tighter grayscale range (87-90.5%) with brighter neon green
+        vec3 baseColor = clamp(color * 0.035 + 0.87, 0.87, 0.905);
+        
+        // Brighter neon green for darker portions
+        vec3 neonGreen = vec3(0.22, 1.0, 0.22);
+        vec3 neonLime = vec3(0.4, 1.0, 0.0);
+        vec3 greenAccent = mix(neonGreen, neonLime, sin(u_time * 0.4) * 0.5 + 0.5);
+        
+        // Replace darker portions with brighter green (tighter range, more visible)
+        float darkMask = smoothstep(0.895, 0.875, baseColor.r) * smoothstep(0.65, 0.92, sin(u_time * 0.3 + length(uv - 0.5) * 8.0));
+        color = mix(baseColor, greenAccent, darkMask * 0.85);
+      } else {
+        // Dark mode: same tighter grayscale range (87-90.5%) with brighter purple (will be inverted by CSS)
+        vec3 baseColor = clamp(color * 0.035 + 0.87, 0.87, 0.905);
+        
+        // Brighter purple/magenta for darker portions (when inverted, these become bright on dark background)
+        vec3 neonPurple = vec3(0.78, 0.22, 1.0);
+        vec3 neonMagenta = vec3(1.0, 0.0, 0.78);
+        vec3 purpleAccent = mix(neonPurple, neonMagenta, sin(u_time * 0.4) * 0.5 + 0.5);
+        
+        // Replace darker portions with brighter purple (tighter range, more visible)
+        float darkMask = smoothstep(0.895, 0.875, baseColor.r) * smoothstep(0.65, 0.92, sin(u_time * 0.3 + length(uv - 0.5) * 8.0));
+        color = mix(baseColor, purpleAccent, darkMask * 0.85);
+      }
+      
+      gl_FragColor = vec4(color, 1.0);
     }
   </script>
   
@@ -1183,6 +1207,5 @@
   </script>
   
   <script src="enhanced-scripts.js"></script>
-  <!-- <script type="module" src="metaball-background.js"></script> removed -->
 </body>
 </html>
