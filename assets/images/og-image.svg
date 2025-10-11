@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#4A5D4F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#FAFAFA"/>
+  <g opacity="0.08" stroke="#1A1A1A" fill="none">
+    <path d="M0,315 C200,200 400,430 600,315 C800,200 1000,430 1200,315"/>
+    <path d="M0,315 C200,430 400,200 600,315 C800,430 1000,200 1200,315"/>
+  </g>
+  <text x="80" y="240" font-family="Inter, sans-serif" font-size="64" fill="#1A1A1A" letter-spacing="2">Valmi</text>
+  <text x="80" y="300" font-family="JetBrains Mono, monospace" font-size="24" fill="#6a6a6a">Computer Scientist × Data Engineer × Mathematical Researcher</text>
+  <rect x="80" y="340" width="440" height="2" fill="url(#g)"/>
+  <text x="80" y="400" font-family="JetBrains Mono, monospace" font-size="18" fill="#4A5D4F">brutalist-minimalist • computational elegance</text>
+</svg>

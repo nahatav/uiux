@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valmik Nahata — Data Scientist × ML Engineer × Researcher</title>
+  <meta name="description" content="Portfolio of Valmik Nahata — Data Scientist, ML Engineer, and Researcher at UC San Diego. Brutalist-minimalist design with mathematical precision." />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Valmik Nahata — Portfolio" />
+  <meta property="og:description" content="Data Scientist, ML Engineer, and Researcher. Brutalist-minimalist portfolio with computational elegance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="/" />
+  <meta property="og:image" content="/assets/images/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Valmik Nahata — Portfolio" />
+  <meta name="twitter:description" content="Data Scientist, ML Engineer, and Researcher" />
+  <meta name="twitter:image" content="/assets/images/og-image.svg" />
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="enhanced-styles.css" />
+  <style>
+    /* Power Plugs Toggle */
+    .plugs {
+      background-color: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      outline: transparent;
+      position: relative;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      padding: 0;
+      border: none;
+    }
+    .plugs__img {
+      display: block;
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 4em;
+      height: auto;
+    }
+    /* Typewriter Effect */
+    .tagline {
+      border-right: 0.15em solid var(--accent);
+      white-space: nowrap;
+      margin: 0 auto;
+      letter-spacing: 0.05em;
+      min-height: 1.5em;
+      display: inline-block;
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: var(--accent); }
+    }
+    .tagline {
+      animation: blink-caret 0.75s step-end infinite;
+    }
+    .plugs__img-left,
+    .plugs__img-left-seg,
+    .plugs__img-left-head,
+    .plugs__img-right,
+    .plugs__img-right-seg,
+    .plugs__img-right-head,
+    .plugs__img-prong,
+    .plugs__img-spark-1-x,
+    .plugs__img-spark-1-y,
+    .plugs__img-spark-2-x,
+    .plugs__img-spark-2-y,
+    .plugs__img-spark-3-x,
+    .plugs__img-spark-3-y {
+      animation-duration: 0.9s;
+      animation-timing-function: cubic-bezier(0.65,0,0.35,1);
+    }
+    .plugs__img-left-head,
+    .plugs__img-right-head {
+      transform-origin: 2px 0;
+    }
+    .plugs__img-left {
+      transform: translate(13px,10px) rotate(0);
+    }
+    .plugs__img-right {
+      transform: translate(57px,10px) rotate(0);
+    }
+    .plugs__img-prong {
+      stroke-dashoffset: 0;
+    }
+    .plugs__img-spark-1-x,
+    .plugs__img-spark-2-x,
+    .plugs__img-spark-3-x {
+      animation-timing-function: linear;
+    }
+    .plugs__img-spark-1-y,
+    .plugs__img-spark-2-y,
+    .plugs__img-spark-3-y {
+      animation-timing-function: cubic-bezier(0.35,1,0.65,1);
+    }
+    .plugs[aria-pressed="false"] .plugs__img-left {
+      animation-name: left-swing-tail-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-left-seg {
+      animation-name: left-swing-seg-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-left-seg--flip {
+      animation-name: left-swing-seg-off-2;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-left-head {
+      animation-name: left-swing-head-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-right {
+      animation-name: right-swing-tail-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-right-seg {
+      animation-name: right-swing-seg-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-right-seg--flip {
+      animation-name: right-swing-seg-off-2;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-right-head {
+      animation-name: right-swing-head-off;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-prong {
+      animation-name: prongs-off;
+      animation-timing-function: cubic-bezier(0.35,0,0.65,0);
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-1-x {
+      animation-name: spark-1-x;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-1-y {
+      animation-name: spark-1-y;	
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-2-x {
+      animation-name: spark-2-x;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-2-y {
+      animation-name: spark-2-y;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-3-x {
+      animation-name: spark-3-x;
+    }
+    .plugs[aria-pressed="false"] .plugs__img-spark-3-y {
+      animation-name: spark-3-y;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-left {
+      animation-name: left-swing-tail-on;
+      transform: translate(13px,10px) rotate(-90deg);
+    }
+    .plugs[aria-pressed="true"] .plugs__img-left-seg {
+      animation-name: left-swing-seg-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-left-seg--flip {
+      animation-name: right-swing-seg-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-left-head {
+      animation-name: left-swing-head-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-right {
+      animation-name: right-swing-tail-on;
+      transform: translate(57px,10px) rotate(90deg);
+    }
+    .plugs[aria-pressed="true"] .plugs__img-right-seg {
+      animation-name: right-swing-seg-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-right-seg--flip {
+      animation-name: left-swing-seg-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-right-head {
+      animation-name: right-swing-head-on;
+    }
+    .plugs[aria-pressed="true"] .plugs__img-prong {
+      animation-name: prongs-on;
+      animation-timing-function: cubic-bezier(0.35,1,0.65,1);
+      stroke-dashoffset: 2;
+    }
+    .plugs__label {
+      overflow: hidden;
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+    @keyframes prongs-off {
+      from { stroke-dashoffset: 2; }
+      17.5%,
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes left-swing-tail-off {
+      from { transform: translate(13px,10px) rotate(-90deg); }
+      25% { transform: translate(13px,10px) rotate(-32deg); }
+      50% { transform: translate(13px,10px) rotate(2deg); }
+      75% { transform: translate(13px,10px) rotate(-1deg); }
+      to { transform: translate(13px,10px) rotate(0); }
+    }
+    @keyframes left-swing-seg-off {
+      from { transform: translate(0,1px) rotate(0); }
+      25% { transform: translate(0,1px) rotate(-10deg); }
+      50% { transform: translate(0,1px) rotate(2deg); }
+      75% { transform: translate(0,1px) rotate(-1deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes left-swing-seg-off-2 {
+      from { transform: translate(0,1px) rotate(0); }
+      25% { transform: translate(0,1px) rotate(10deg); }
+      50% { transform: translate(0,1px) rotate(2deg); }
+      75% { transform: translate(0,1px) rotate(-1deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes left-swing-head-off {
+      from { transform: translate(-2.5px,1px) rotate(0); }
+      25% { transform: translate(-2.5px,1px) rotate(-10deg); }
+      50% { transform: translate(-2.5px,1px) rotate(2deg); }
+      75% { transform: translate(-2.5px,1px) rotate(-1deg); }
+      to { transform: translate(-2.5px,1px) rotate(0); }
+    }
+    @keyframes right-swing-tail-off {
+      from { transform: translate(57px,10px) rotate(90deg); }
+      25% { transform: translate(57px,10px) rotate(32deg); }
+      50% { transform: translate(57px,10px) rotate(-2deg); }
+      75% { transform: translate(57px,10px) rotate(1deg); }
+      to { transform: translate(57px,10px) rotate(0); }
+    }
+    @keyframes right-swing-seg-off {
+      from { transform: translate(0,1px) rotate(0); }
+      25% { transform: translate(0,1px) rotate(10deg); }
+      50% { transform: translate(0,1px) rotate(-2deg); }
+      75% { transform: translate(0,1px) rotate(1deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes right-swing-seg-off-2 {
+      from { transform: translate(0,1px) rotate(0); }
+      25% { transform: translate(0,1px) rotate(-10deg); }
+      50% { transform: translate(0,1px) rotate(-2deg); }
+      75% { transform: translate(0,1px) rotate(1deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes right-swing-head-off {
+      from { transform: translate(-2.5px,1px) rotate(0); }
+      25% { transform: translate(-2.5px,1px) rotate(10deg); }
+      50% { transform: translate(-2.5px,1px) rotate(-2deg); }
+      75% { transform: translate(-2.5px,1px) rotate(1deg); }
+      to { transform: translate(-2.5px,1px) rotate(0); }
+    }
+    @keyframes prongs-on {
+      from,
+      70% { stroke-dashoffset: 0; }
+      90%,
+      to { stroke-dashoffset: 2; }
+    }
+    @keyframes left-swing-tail-on {
+      from { transform: translate(13px,10px) rotate(0); }
+      50% { transform: translate(13px,10px) rotate(-32deg); }
+      to { transform: translate(13px,10px) rotate(-90deg); }
+    }
+    @keyframes left-swing-seg-on {
+      from { transform: translate(0,1px) rotate(0); }
+      50% { transform: translate(0,1px) rotate(-10deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes left-swing-head-on {
+      from { transform: translate(-2.5px,1px) rotate(0); }
+      50% { transform: translate(-2.5px,1px) rotate(-10deg); }
+      to { transform: translate(-2.5px,1px) rotate(0); }
+    }
+    @keyframes right-swing-tail-on {
+      from { transform: translate(57px,10px) rotate(0); }
+      50% { transform: translate(57px,10px) rotate(32deg); }
+      to { transform: translate(57px,10px) rotate(90deg); }
+    }
+    @keyframes right-swing-seg-on {
+      from { transform: translate(0,1px) rotate(0); }
+      50% { transform: translate(0,1px) rotate(10deg); }
+      to { transform: translate(0,1px) rotate(0); }
+    }
+    @keyframes right-swing-head-on {
+      from { transform: translate(-2.5px,1px) rotate(0); }
+      50% { transform: translate(-2.5px,1px) rotate(10deg); }
+      to { transform: translate(-2.5px,1px) rotate(0); }
+    }
+    @keyframes spark-1-x {
+      from,
+      12.5% { r: 1px; transform: translate(0,0); }
+      37.5%,
+      to { r: 0; transform: translate(-10px,0); }
+    }
+    @keyframes spark-1-y {
+      from {
+        animation-timing-function: steps(1,end);
+        transform: translate(0,0);
+        visibility: hidden;
+      }
+      12.5% {
+        animation-timing-function: linear;
+        transform: translate(0,0);
+        visibility: visible;
+      }
+      37.5%,
+      to {
+        transform: translate(0,-9px);
+      }
+    }
+    @keyframes spark-2-x {
+      from,
+      12.5% { r: 1px; transform: translate(0,0); }
+      37.5%,
+      to { r: 0; transform: translate(4px,0); }
+    }
+    @keyframes spark-2-y {
+      from {
+        animation-timing-function: steps(1,end);
+        transform: translate(0,0);
+        visibility: hidden;
+      }
+      12.5% {
+        animation-timing-function: linear;
+        transform: translate(0,0);
+        visibility: visible;
+      }
+      37.5%,
+      to {
+        transform: translate(0,-8px);
+      }
+    }
+    @keyframes spark-3-x {
+      from,
+      12.5% { r: 1px; transform: translate(0,0); }
+      37.5%,
+      to { r: 0; transform: translate(-1px,0); }
+    }
+    @keyframes spark-3-y {
+      from {
+        animation-timing-function: steps(1,end);
+        transform: translate(0,0);
+        visibility: hidden;
+      }
+      12.5% {
+        animation-timing-function: linear;
+        transform: translate(0,0);
+        visibility: visible;
+      }
+      37.5%,
+      to {
+        transform: translate(0,8px);
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+  
+  <!-- Metaball Background Container -->
+  <div id="metaball-container"></div>
+  <!-- Floating Math Equations Background -->
+  <div id="floating-math-bg"></div>
+  
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  
+  <!-- Floating section navigation dots -->
+  <nav class="section-nav" aria-label="Section navigation">
+    <a href="#hero" class="section-dot is-active" data-section="hero" title="Top"><span>Top</span></a>
+    <a href="#showroom" class="section-dot" data-section="showroom" title="Featured Work (1)"><span>Featured Work</span></a>
+    <a href="#experience" class="section-dot" data-section="experience" title="Experience (2)"><span>Experience</span></a>
+    <a href="#projects" class="section-dot" data-section="projects" title="Projects (3)"><span>Projects</span></a>
+    <a href="#about" class="section-dot" data-section="about" title="Education (4)"><span>Education</span></a>
+    <a href="#skills" class="section-dot" data-section="skills" title="Skills (5)"><span>Skills</span></a>
+    <a href="#contact" class="section-dot" data-section="contact" title="Contact (6)"><span>Contact</span></a>
+  </nav>
+
+  <header class="site-header" role="banner">
+    <nav aria-label="Primary">
+      <div class="brand">Valmik Nahata</div>
+      <ul class="nav">
+        <li><a href="#showroom" class="nav-link">Featured Work</a></li>
+        <li><a href="#experience" class="nav-link">Relevant Experience</a></li>
+        <li><a href="#projects" class="nav-link">Other Projects</a></li>
+        <li><a href="#about" class="nav-link">Education</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="header-controls">
+        <button class="plugs theme-toggle" type="button" aria-label="Toggle theme" title="Toggle light/dark">
+          <svg class="plugs__img" viewBox="0 0 70 35" width="70" height="35" aria-hidden="true">
+            <g fill="none" stroke="currentcolor" stroke-linecap="round" stroke-width="1">
+              <g class="plugs__img-left" transform="translate(13,10)">
+                <polyline points="0 0,0 1" />
+                <g class="plugs__img-left-seg" transform="translate(0,1)">
+                  <polyline points="0 0,0 1" />
+                  <g class="plugs__img-left-seg" transform="translate(0,1)">
+                    <polyline points="0 0,0 1" />
+                    <g class="plugs__img-left-seg" transform="translate(0,1)">
+                      <polyline points="0 0,0 1" />
+                      <g class="plugs__img-left-seg" transform="translate(0,1)">
+                        <polyline points="0 0,0 1" />
+                        <g class="plugs__img-left-seg" transform="translate(0,1)">
+                          <polyline points="0 0,0 1" />
+                          <g class="plugs__img-left-seg" transform="translate(0,1)">
+                            <polyline points="0 0,0 1" />
+                            <g class="plugs__img-left-seg" transform="translate(0,1)">
+                              <polyline points="0 0,0 1" />
+                              <g class="plugs__img-left-seg" transform="translate(0,1)">
+                                <polyline points="0 0,0 1" />
+                                <g class="plugs__img-left-seg" transform="translate(0,1)">
+                                  <polyline points="0 0,0 1" />
+                                  <g class="plugs__img-left-seg" transform="translate(0,1)">
+                                    <polyline points="0 0,0 1" />
+                                    <g class="plugs__img-left-seg plugs__img-left-seg--flip" transform="translate(0,1)">
+                                      <polyline points="0 0,0 1" />
+                                      <g class="plugs__img-left-seg plugs__img-left-seg--flip" transform="translate(0,1)">
+                                        <polyline points="0 0,0 1" />
+                                        <g class="plugs__img-left-seg plugs__img-left-seg--flip" transform="translate(0,1)">
+                                          <polyline points="0 0,0 1" />
+                                          <g class="plugs__img-left-seg plugs__img-left-seg--flip" transform="translate(0,1)">
+                                            <polyline points="0 0,0 1" />
+                                            <g class="plugs__img-left-seg plugs__img-left-seg--flip" transform="translate(0,1)">
+                                              <polyline points="0 0,0 1" />
+                                              <g class="plugs__img-left-head" transform="translate(-2.5,1)">
+                                                <rect rx="1" ry="1" x="0" y="0" width="5" height="6" />
+                                                <polyline class="plugs__img-prong" points="1 6,1 8" stroke-dasharray="2 2" />
+                                                <polyline class="plugs__img-prong" points="4 6,4 8" stroke-dasharray="2 2" />
+                                              </g>
+                                            </g>
+                                          </g>
+                                        </g>
+                                      </g>
+                                    </g>
+                                  </g>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g class="plugs__img-right" transform="translate(57,10)">
+                <polyline points="0 0,0 1" />
+                <g class="plugs__img-right-seg" transform="translate(0,1)">
+                  <polyline points="0 0,0 1" />
+                  <g class="plugs__img-right-seg" transform="translate(0,1)">
+                    <polyline points="0 0,0 1" />
+                    <g class="plugs__img-right-seg" transform="translate(0,1)">
+                      <polyline points="0 0,0 1" />
+                      <g class="plugs__img-right-seg" transform="translate(0,1)">
+                        <polyline points="0 0,0 1" />
+                        <g class="plugs__img-right-seg" transform="translate(0,1)">
+                          <polyline points="0 0,0 1" />
+                          <g class="plugs__img-right-seg" transform="translate(0,1)">
+                            <polyline points="0 0,0 1" />
+                            <g class="plugs__img-right-seg" transform="translate(0,1)">
+                              <polyline points="0 0,0 1" />
+                              <g class="plugs__img-right-seg" transform="translate(0,1)">
+                                <polyline points="0 0,0 1" />
+                                <g class="plugs__img-right-seg" transform="translate(0,1)">
+                                  <polyline points="0 0,0 1" />
+                                  <g class="plugs__img-right-seg" transform="translate(0,1)">
+                                    <polyline points="0 0,0 1" />
+                                    <g class="plugs__img-right-seg plugs__img-right-seg--flip" transform="translate(0,1)">
+                                      <polyline points="0 0,0 1" />
+                                      <g class="plugs__img-right-seg plugs__img-right-seg--flip" transform="translate(0,1)">
+                                        <polyline points="0 0,0 1" />
+                                        <g class="plugs__img-right-seg plugs__img-right-seg--flip" transform="translate(0,1)">
+                                          <polyline points="0 0,0 1" />
+                                          <g class="plugs__img-right-seg plugs__img-right-seg--flip" transform="translate(0,1)">
+                                            <polyline points="0 0,0 1" />
+                                            <g class="plugs__img-right-seg plugs__img-right-seg--flip" transform="translate(0,1)">
+                                              <polyline points="0 0,0 1" />
+                                              <g class="plugs__img-right-head" transform="translate(-2.5,1)">
+                                                <rect rx="1" ry="1" x="0" y="0" width="5" height="6" />
+                                              </g>
+                                            </g>
+                                          </g>
+                                        </g>
+                                      </g>
+                                    </g>
+                                  </g>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g fill="currentcolor" transform="translate(35,10)">
+              <g class="plugs__img-spark-1-y">
+                <circle class="plugs__img-spark-1-x" r="0" cy="-1" />
+              </g>
+              <g class="plugs__img-spark-2-y">
+                <circle class="plugs__img-spark-2-x" r="0" cy="0" />
+              </g>
+              <g class="plugs__img-spark-3-y">
+                <circle class="plugs__img-spark-3-x" r="0" cy="1" />
+              </g>
+            </g>
+          </svg>
+          <span class="plugs__label">Toggle theme</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section id="hero" class="section hero" aria-label="Intro">
+      <div id="bg-visual" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1 class="name" id="name-typewriter"></h1>
+        <p class="tagline" id="typewriter"></p>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">scroll</div>
+    </section>
+
+    <!-- Featured Work -->
+    <section id="showroom" class="section showroom-section" data-observe data-section-id="showroom">
+      <h2 class="section-title">Featured Work</h2>
+      
+      <div class="slider-container">
+        <div class="now-showing">Now in Showroom</div>
+
+        <div class="accordion-slider">
+          <div class="slide" style="background-image: url('MCJFAJet0ox5tFt8TZq6AqZJI (15)-images-0.jpg')">
+            <div class="slide-content">
+              <div class="slide-number">01</div>
+              <div class="car-brand">AI Economics • Apart Research</div>
+              <div class="car-name">The Early Economic Impacts of Transformative AI</div>
+              <div class="car-subtitle">A Focus on Temporal Coherence — 1st Place Sprint (Jun 2025)</div>
+              <div class="car-specs">
+                <div class="spec-row">
+                  <span class="spec-label">Authors:</span>
+                  <span class="spec-value">F. Dorn et al. (incl. V. Nahata)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Method:</span>
+                  <span class="spec-value">Temporal coherence framework with GPT-4.1-mini</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Results:</span>
+                  <span class="spec-value">8h threshold for 80%+ automation across 450+ tasks</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Award:</span>
+                  <span class="spec-value">1st Place — Apart Research × BlueDot Impact</span>
+                </div>
+              </div>
+              <div class="performance-badges">
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Open Access</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>1st Place Award</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Python · GPT-4.1-mini</span>
+                </div>
+              </div>
+            </div>
+            <div class="add-button"></div>
+          </div>
+
+          <div class="slide" style="background-image: url('Doskoch_2024_ApJ_973_87-images-0.jpg')">
+            <div class="slide-content">
+              <div class="slide-number">02</div>
+              <div class="car-brand">Astrophysics • ApJ</div>
+              <div class="car-name">A Statistical Analysis of Crab Pulsar Giant Pulse Rates</div>
+              <div class="car-subtitle">West Virginia University — The Astrophysical Journal</div>
+              <div class="car-specs">
+                <div class="spec-row">
+                  <span class="spec-label">Authors:</span>
+                  <span class="spec-value">G. M. Doskoch et al. (incl. V. Nahata)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Analysis:</span>
+                  <span class="spec-value">24,000+ giant pulses across 461-day period</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Methods:</span>
+                  <span class="spec-value">Python, NumPy, Astropy on JupyterHub</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Published:</span>
+                  <span class="spec-value">Oct 1, 2024</span>
+                </div>
+              </div>
+              <div class="performance-badges">
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Open Access</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>DOI: 10.3847/1538-4357/ad63904</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Green Bank Observatory</span>
+                </div>
+              </div>
+            </div>
+            <div class="add-button"></div>
+          </div>
+
+          <div class="slide" style="background-image: url('1757916801431.jpg')">
+            <div class="slide-content">
+              <div class="slide-number">03</div>
+              <div class="car-brand">Medical AI • Dartmouth Health</div>
+              <div class="car-name">Retrieval Augmented Generation for Pathology Reports</div>
+              <div class="car-subtitle">SLM + Fusion Search Architecture — Dartmouth-Hitchcock Medical Center</div>
+              <div class="car-specs">
+                <div class="spec-row">
+                  <span class="spec-label">Authors:</span>
+                  <span class="spec-value">A. Srikesavan et al. (incl. V. Nahata)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Focus:</span>
+                  <span class="spec-value">RAG model with BM25 × FAISS vector search</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Notes:</span>
+                  <span class="spec-value">90%+ memory reduction vs traditional LLMs</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Published:</span>
+                  <span class="spec-value">2024</span>
+                </div>
+              </div>
+              <div class="performance-badges">
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Open Access</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>DOI: Dartmouth Health</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Length: Poster</span>
+                </div>
+              </div>
+            </div>
+            <div class="add-button"></div>
+          </div>
+
+          <div class="slide" style="background-image: url('2403.02997v1-page-001.jpg')">
+            <div class="slide-content">
+              <div class="slide-number">04</div>
+              <div class="car-brand">Graph Analytics • arXiv</div>
+              <div class="car-name">Cover Edge-Based Novel Triangle Counting</div>
+              <div class="car-subtitle">New Jersey Institute of Technology — arXiv:2403.02997</div>
+              <div class="car-specs">
+                <div class="spec-row">
+                  <span class="spec-label">Authors:</span>
+                  <span class="spec-value">D. A. Bader et al. (incl. V. Nahata)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Implementation:</span>
+                  <span class="spec-value">Sequential & parallel algorithms in C++</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Benchmarks:</span>
+                  <span class="spec-value">12 SNAP × 12 Graph500 RMAT datasets</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Published:</span>
+                  <span class="spec-value">Mar 5, 2024</span>
+                </div>
+              </div>
+              <div class="performance-badges">
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>Open Access</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>DOI: arXiv:2403.02997</span>
+                </div>
+                <div class="badge">
+                  <div class="badge-icon"></div>
+                  <span>C++ · LaTeX</span>
+                </div>
+              </div>
+            </div>
+            <div class="add-button"></div>
+          </div>
+        </div>
+
+        <button class="navigation-arrows nav-prev" aria-label="Previous">‹</button>
+        <button class="navigation-arrows nav-next" aria-label="Next">›</button>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section projects" data-observe data-section-id="experience">
+      <h2 class="section-title">Relevant Experience</h2>
+      <div class="experience-stack">
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://media.licdn.com/dms/image/v2/C4E0BAQFKT5yboeJ1NQ/company-logo_100_100/company-logo_100_100/0/1630576455778/harvard_medical_school_massachusetts_general_hospital_logo?e=1762992000&v=beta&t=AwETYnsA3BbjCA-dMnIOeZRsL3unmoYd2oFwhUAT808" alt="Harvard Medical School × MGH logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">AI Research Assistant</h3>
+                <span class="experience-org">Harvard Medical School × Massachusetts Gen. Hospital</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Building novel evaluation frameworks for reasoning language models in clinical decision making</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://media.licdn.com/dms/image/v2/D560BAQGLf3vg1-COug/company-logo_100_100/company-logo_100_100/0/1696013560042/duckai_logo?e=1762992000&v=beta&t=M7BSI1cxtmN3eIJoiGBMGHkbHrIxOdEE64dAbn7U3PY" alt="DuckAI logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">ML Researcher</h3>
+                <span class="experience-org">DuckAI</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Evaluating industry-standard benchmarks for language models across vertical domains (IndustryBench)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://media.licdn.com/dms/image/v2/C4E0BAQHuILf9SMZbHw/company-logo_100_100/company-logo_100_100/0/1649784305292/dartmouth_hitchcock_logo?e=1762992000&v=beta&t=FLt8OH-2u_VAezrMmZno0KA9Cw0s6kVpHzqbyrkiMQI" alt="Dartmouth Hitchcock Medical Center logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">AI Research Assistant</h3>
+                <span class="experience-org">Dartmouth Hitchcock Medical Center</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Developed fusion search architecture in Python combining BM25 semantic similarity and FAISS quantized vector search to retrieve top-15 pathology reports using HuggingFace transformers and all-MiniLM-L6-v2 embeddings</li>
+              <li>Reduced memory usage by 90%+ compared to traditional language models across 9,500+ TCGA reports</li>
+              <li>Co-authored research manuscript and designed accompanying conference poster in the Levy Lab</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://media.licdn.com/dms/image/v2/C4D0BAQGouMvCwi_SVg/company-logo_100_100/company-logo_100_100/0/1630476233569/tree_plenish_logo?e=1762992000&v=beta&t=y52frHCzfzSeh2Y5VtE2CXARXnA5KMIo8WZ1zAzZoPc" alt="Tree-Plenish logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">Data Engineering Intern</h3>
+                <span class="experience-org">Tree-Plenish</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Developed financial automation pipeline in Python using pandas and Google Sheets API with AWS-hosted SQL database for 300+ partner schools, 3,200+ volunteers, and 50,000+ sapling distributions</li>
+              <li>Executed market research on New England community colleges and presented strategic outreach framework to executive team, outlining pathway to expand environmental programs to 10+ new institutional partners</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Projects -->
+    <section id="projects" class="section projects" data-observe data-section-id="projects">
+      <h2 class="section-title">Other Projects</h2>
+      <div class="experience-stack">
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true"></span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">IndustryBench</h3>
+                <span class="experience-org">DuckAI × Georgia Tech</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Evaluating industry-standard benchmarks for language models across horizontal functions and vertical domains</li>
+              <li>Active research focusing on LLM benchmarking and evaluation</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true"></span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">Milwaukee Bucks Fan Engagement Prediction</h3>
+                <span class="experience-org">Milwaukee Bucks × Modine Manufacturing (3rd Place)</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Directed 5-person team developing dual Random Forest models in Python using scikit-learn with Matplotlib and Seaborn visualizations</li>
+              <li>Achieved 81%+ classification accuracy across propensity and churn analyses</li>
+              <li>Presented winning solution to franchise executives featuring 3 strategic recommendations including custom referral programs, IP crossover events, and Figma-prototyped mobile wayfinding app</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true"></span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">IoT Weather Monitoring System</h3>
+                <span class="experience-org">The College of New Jersey Hack-Io-Thon (1st Place)</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Built IoT weather system with integrative Matplotlib visualizations for real-time dew point, barometric pressure, and temperature</li>
+              <li>1st Place - The College of New Jersey Hack-Io-Thon</li>
+              <li>Technologies: IoT sensors, Python, Matplotlib, real-time data visualization</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true"></span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">Node2Node: Gamified Pathfinding</h3>
+                <span class="experience-org">Kean University HackKean (2nd Place)</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Node2Node: gamified pathfinding algorithms</li>
+              <li>2nd Place - Kean University HackKean</li>
+              <li>Interactive game-based approach to algorithm visualization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="about" class="section about" data-observe data-section-id="about">
+      <h2 class="section-title">Education</h2>
+      <div class="experience-stack">
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://logos-world.net/wp-content/uploads/2022/12/UCSD-Seal-Logo.png" alt="UCSD logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">University of California, San Diego</h3>
+                <span class="experience-org">B.Sc. Data Science × Cognitive Science (ML × Neural Comp.)</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Expected Graduation: 2028</li>
+              <li>Activities: Association for Computing Machinery (ACM), Institute of Electrical and Electronics Engineers (IEEE), Biomedical Engineering Society (BMES), Undergraduate Bioinformatics Club (UBIC)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="experience-item" data-observe>
+          <div class="experience-header">
+            <div class="experience-main">
+              <span class="experience-icon" aria-hidden="true">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/5d/New_Providence_High_School_Logo.jpeg" alt="New Providence High School logo" />
+              </span>
+              <div class="experience-title-org">
+                <h3 class="experience-title">New Providence High School</h3>
+                <span class="experience-org">2020 - 2024 · GPA: 4.6/4.0</span>
+              </div>
+            </div>
+            <button class="experience-more-btn" aria-label="Show more details">+ More</button>
+          </div>
+          <div class="experience-details" hidden>
+            <ul>
+              <li>Graduated 2024</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section skills" data-observe data-section-id="skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skill-controls">
+        <button class="skill-view-btn is-active" data-view="constellation">Constellation</button>
+        <button class="skill-view-btn" data-view="list">List</button>
+      </div>
+      
+      <!-- Constellation View -->
+      <div class="skill-constellation">
+        <canvas id="skillCanvas" aria-label="Interactive skill constellation"></canvas>
+        <div class="constellation-hint">Hover over skills to see connections</div>
+      </div>
+      
+      <!-- List View (hidden by default) -->
+      <div class="skill-list" hidden>
+        <h3>Languages</h3>
+        <ul class="tags">
+          <li>Python</li>
+          <li>R</li>
+          <li>C++</li>
+          <li>JavaScript</li>
+          <li>HTML & CSS</li>
+          <li>Java</li>
+          <li>SQL</li>
+          <li>MATLAB</li>
+          <li>LaTeX</li>
+        </ul>
+        <h3>Frameworks & Libraries</h3>
+        <ul class="tags">
+          <li>pandas</li>
+          <li>Matplotlib</li>
+          <li>scikit-learn</li>
+          <li>NumPy</li>
+          <li>PyTorch</li>
+          <li>TensorFlow</li>
+          <li>Seaborn</li>
+          <li>React</li>
+        </ul>
+        <h3>Developer Tools</h3>
+        <ul class="tags">
+          <li>VS Code</li>
+          <li>Jupyter Notebook</li>
+          <li>RStudio</li>
+          <li>Git</li>
+          <li>AWS</li>
+          <li>Firebase</li>
+          <li>Figma</li>
+          <li>Excel</li>
+        </ul>
+        <h3>Interests</h3>
+        <ul class="tags">
+          <li>LLMs & SLMs</li>
+          <li>NLP</li>
+          <li>RAG</li>
+          <li>Data Visualization</li>
+          <li>Statistical Modeling</li>
+          <li>System Design</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact" data-observe data-section-id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="mono">Email: <a class="inline-link" href="mailto:valmik.nahata@gmail.com">valmik.nahata@gmail.com</a></p>
+      <p class="mono">Phone: (914) 584-8003</p>
+      <p class="mono">LinkedIn: <a class="inline-link" href="https://linkedin.com/in/valmik-nahata" target="_blank" rel="noopener">linkedin.com/in/valmik-nahata</a></p>
+      <p class="mono"><a class="inline-link" href="/assets/Valmik_Nahata_Resume__1_ (33).pdf" target="_blank" rel="noopener">CV / Resume</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>© <span id="year"></span> Valmik Nahata. Crafted with minimalism & attention to detail.</small>
+  </footer>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  
+  <!-- Shader Scripts -->
+  <script id="vertex" type="x-shader/x-vertex">
+    varying vec2 vUv;
+    void main() { 
+      gl_Position = vec4(position, 1.0);
+      vUv = uv;
+    }
+  </script>
+  
+  <script id="fragment" type="x-shader/x-fragment">
+    precision highp float;
+    uniform vec2 u_resolution;
+    uniform float u_time;
+    varying vec2 vUv;
+    
+    const float PI = 3.1415926535897932384626433832795;
+    const float TAU = PI * 2.;
+    
+    void coswarp(inout vec3 trip, float warpsScale ){
+      trip.xyz += warpsScale * .1 * cos(3. * trip.yzx + (u_time * .25));
+      trip.xyz += warpsScale * .05 * cos(11. * trip.yzx + (u_time * .25));
+      trip.xyz += warpsScale * .025 * cos(17. * trip.yzx + (u_time * .25));
+    }
+    
+    void main() {
+      vec2 uv = (gl_FragCoord.xy - u_resolution * .5) / u_resolution.yy + 0.5;
+      
+      float t = (u_time *.2) + length(fract((uv-.5) *20.));
+      float t2 = (u_time *.1) + length(fract((uv-.5) *20.));
+      
+      vec2 uv2 = uv;
+      vec2 uv3 = uv;
+      
+      vec3 w = vec3(uv.x, uv.y, 1.);
+      coswarp(w, 3.);
+      
+      uv.x+= w.r;
+      uv.y+= w.g;
+      
+      vec3 color = vec3(0., .5, uv2.x);
+      
+      color.r = sin(u_time *.2) + sin(length(uv-.5) * 10.);
+      color.g = sin(u_time *.3) + sin(length(uv-.5) * 20.);
+      
+      coswarp(color, 3.);
+      
+      color = vec3(smoothstep(color.r, sin(t2), sin(t)));
+      
+      // Clamp colors to light range (0.7-1.0) to ensure they stay light
+      color = clamp(color * 0.2 + 0.8, 0.8, 0.95);
+      gl_FragColor = vec4(vec3(color.r, color.g, color.b), 1.0);
+    }
+  </script>
+  
+  <script>
+    // Power plugs theme toggle with persistence
+    document.addEventListener('DOMContentLoaded', function() {
+      const btn = document.querySelector(".plugs");
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('theme') || root.getAttribute('data-theme') || 'light';
+      
+      // Set initial state based on saved theme
+      const isDark = savedTheme === 'dark';
+      btn.setAttribute('aria-pressed', `${isDark}`);
+      root.setAttribute('data-theme', savedTheme);
+      
+      btn.addEventListener("click", () => {
+        const pressed = btn.getAttribute("aria-pressed") === "true";
+        const newTheme = pressed ? 'light' : 'dark';
+        btn.setAttribute("aria-pressed", `${!pressed}`);
+        root.setAttribute("data-theme", newTheme);
+        localStorage.setItem('theme', newTheme);
+      });
+      
+      // Typewriter carousel effect
+      const texts = [
+        "Researcher @ Harvard",
+        "Prev. Researcher @ Dartmouth",
+        "Data Science & Cognitive Science @ UC San Diego"
+      ];
+      const typewriter = document.getElementById('typewriter');
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingSpeed = 40;
+      
+      function type() {
+        const currentText = texts[textIndex];
+        
+        if (isDeleting) {
+          typewriter.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          typingSpeed = 20;
+        } else {
+          typewriter.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          typingSpeed = 20;
+        }
+        
+        if (!isDeleting && charIndex === currentText.length) {
+          // Pause at end before deleting
+          typingSpeed = 1000;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+          typingSpeed = 200;
+        }
+        
+        setTimeout(type, typingSpeed);
+      }
+      
+      // Type out the name "Valmik Nahata" once and keep it static
+      const nameElement = document.getElementById('name-typewriter');
+      const nameText = "Valmik Nahata";
+      let nameCharIndex = 0;
+      
+      function typeName() {
+        if (nameCharIndex < nameText.length) {
+          nameElement.textContent += nameText.charAt(nameCharIndex);
+          nameCharIndex++;
+          setTimeout(typeName, 40);
+        }
+      }
+      
+      typeName();
+      type();
+      
+      // Typewriter effect for all section titles when they come into view
+      const typewriterSpeed = 40;
+      const observerOptions = {
+        threshold: 0.3,
+        rootMargin: '0px'
+      };
+      
+      function typeText(element, text, speed = typewriterSpeed) {
+        element.textContent = '';
+        element.setAttribute('data-typed', 'true');
+        let index = 0;
+        
+        function addChar() {
+          if (index < text.length) {
+            element.textContent += text.charAt(index);
+            index++;
+            setTimeout(addChar, speed);
+          }
+        }
+        
+        addChar();
+      }
+      
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.hasAttribute('data-typed')) {
+            const originalText = entry.target.textContent;
+            typeText(entry.target, originalText);
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all section titles
+      document.querySelectorAll('.section-title').forEach(title => {
+        sectionObserver.observe(title);
+      });
+      
+      // Type out header brand immediately on page load (not nav links)
+      const headerBrand = document.querySelector('.brand');
+      
+      if (headerBrand) {
+        const brandText = headerBrand.textContent;
+        typeText(headerBrand, brandText);
+      }
+      
+      // Also type out card titles, project names, experience titles, and all text content on first view
+      document.querySelectorAll('.card-title, .role-title, .degree, .car-brand, .car-name, .car-subtitle, .experience-title, .experience-org, .project-title').forEach(element => {
+        sectionObserver.observe(element);
+      });
+    });
+  </script>
+  
+  <script src="enhanced-scripts.js"></script>
+  <script type="module" src="metaball-background.js"></script>
+</body>
+</html>
