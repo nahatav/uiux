@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="enhanced-styles.css?v=e611927" />
+  <link rel="stylesheet" href="enhanced-styles.css?v=3c1361c" />
   <style>
     /* Power Plugs Toggle */
     .plugs {
@@ -1050,31 +1050,17 @@
       
       color = vec3(smoothstep(color.r, sin(t2), sin(t)));
       
-      if (u_isDark < 0.5) {
-        // Light mode: tighter grayscale range (87-90.5%) with brighter neon green
-        vec3 baseColor = clamp(color * 0.035 + 0.87, 0.87, 0.905);
-        
-        // Brighter neon green for darker portions
-        vec3 neonGreen = vec3(0.22, 1.0, 0.22);
-        vec3 neonLime = vec3(0.4, 1.0, 0.0);
-        vec3 greenAccent = mix(neonGreen, neonLime, sin(u_time * 0.4) * 0.5 + 0.5);
-        
-        // Replace darker portions with brighter green (tighter range, more visible)
-        float darkMask = smoothstep(0.895, 0.875, baseColor.r) * smoothstep(0.65, 0.92, sin(u_time * 0.3 + length(uv - 0.5) * 8.0));
-        color = mix(baseColor, greenAccent, darkMask * 0.85);
-      } else {
-        // Dark mode: same tighter grayscale range (87-90.5%) with brighter purple (will be inverted by CSS)
-        vec3 baseColor = clamp(color * 0.035 + 0.87, 0.87, 0.905);
-        
-        // Brighter purple/magenta for darker portions (when inverted, these become bright on dark background)
-        vec3 neonPurple = vec3(0.78, 0.22, 1.0);
-        vec3 neonMagenta = vec3(1.0, 0.0, 0.78);
-        vec3 purpleAccent = mix(neonPurple, neonMagenta, sin(u_time * 0.4) * 0.5 + 0.5);
-        
-        // Replace darker portions with brighter purple (tighter range, more visible)
-        float darkMask = smoothstep(0.895, 0.875, baseColor.r) * smoothstep(0.65, 0.92, sin(u_time * 0.3 + length(uv - 0.5) * 8.0));
-        color = mix(baseColor, purpleAccent, darkMask * 0.85);
-      }
+      // Always render light gray with neon green (CSS will invert for dark mode)
+      vec3 baseColor = clamp(color * 0.035 + 0.87, 0.87, 0.905);
+      
+      // Brighter neon green for darker portions
+      vec3 neonGreen = vec3(0.22, 1.0, 0.22);
+      vec3 neonLime = vec3(0.4, 1.0, 0.0);
+      vec3 greenAccent = mix(neonGreen, neonLime, sin(u_time * 0.4) * 0.5 + 0.5);
+      
+      // Replace darker portions with brighter green (tighter range, more visible)
+      float darkMask = smoothstep(0.895, 0.875, baseColor.r) * smoothstep(0.65, 0.92, sin(u_time * 0.3 + length(uv - 0.5) * 8.0));
+      color = mix(baseColor, greenAccent, darkMask * 0.85);
       
       gl_FragColor = vec4(color, 1.0);
     }
@@ -1206,6 +1192,6 @@
     });
   </script>
   
-  <script src="enhanced-scripts.js?v=e611927"></script>
+  <script src="enhanced-scripts.js?v=3c1361c"></script>
 </body>
 </html>
