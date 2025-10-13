@@ -55,6 +55,7 @@
       letter-spacing: 0.05em;
       min-height: 1.5em;
       display: inline-block;
+      padding-right: 0.5em;
     }
     @keyframes blink-caret {
       from, to { border-color: transparent; }
@@ -1113,7 +1114,7 @@
         
         if (!isDeleting && charIndex === currentText.length) {
           // Pause at end before deleting
-          typingSpeed = 1000;
+            typingSpeed = 2000; // 2 second pause
           isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
           isDeleting = false;
